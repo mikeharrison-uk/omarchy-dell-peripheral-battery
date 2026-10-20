@@ -1,0 +1,11 @@
+# Dell Secure Link receiver (413c:c080) - battery query interface only.
+# Grants the logged-in seat user (via systemd-logind "uaccess") read/write
+# access to the hidraw node for USB interface 02. Interfaces 00/01/03 and
+# every other HID device keep their default root-only permissions.
+# Must sort before 73-seat-late.rules, which applies the uaccess tag.
+
+ACTION=="remove", GOTO="dell_securelink_battery_end"
+SUBSYSTEM!="hidraw", GOTO="dell_securelink_battery_end"
+IMPORT{builtin}="usb_id"
+ENV{ID_USB_VENDOR_ID}=="413c", ENV{ID_USB_MODEL_ID}=="c080", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+LABEL="dell_securelink_battery_end"

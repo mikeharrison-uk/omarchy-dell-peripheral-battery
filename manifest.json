@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.mikeharrison-uk.dell-peripheral-battery",
+  "name": "Dell Keyboard & Mouse Battery",
+  "version": "0.1.0",
+  "author": "Mike Harrison",
+  "description": "Battery levels for Dell wireless keyboards and mice on a Dell Secure Link USB receiver (e.g. KM746). Not a laptop battery indicator.",
+  "license": "MIT",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "PeripheralBattery.qml"
+  },
+  "barWidget": {
+    "displayName": "Dell Keyboard & Mouse Battery",
+    "description": "Keyboard and mouse battery levels via the Dell Secure Link receiver",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "interval": 60
+    },
+    "schema": [
+      {
+        "key": "interval",
+        "type": "number",
+        "label": "Refresh interval (seconds)",
+        "defaultValue": 60,
+        "description": "How often to query the receiver."
+      },
+      {
+        "key": "hideWhenMissing",
+        "type": "boolean",
+        "label": "Hide when receiver is unplugged",
+        "defaultValue": false,
+        "description": "Hide the indicators entirely instead of showing them dimmed."
+      }
+    ]
+  }
+}

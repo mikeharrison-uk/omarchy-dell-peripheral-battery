@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Manifest is valid JSON with matching entry point
+        run: python -c "import json,os; m=json.load(open('manifest.json')); assert os.path.exists(m['entryPoints']['barWidget'])"
+      - name: udev rule syntax
+        run: udevadm verify --no-style udev/*.rules
+      - name: Shell scripts
+        run: shellcheck udev/*.sh
