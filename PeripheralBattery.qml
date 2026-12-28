@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Keyboard + mouse battery for the Dell Secure Link receiver. One reader run
@@ -15,7 +16,7 @@ BarWidget {
   readonly property string reader: Qt.resolvedUrl("dell_peripheral_battery.py").toString().replace(/^file:\/\//, "")
   readonly property color warningColor: String(setting("warningColor", "#e5a50a"))
   readonly property color criticalColor: setting("criticalColor", "") !== ""
-    ? String(setting("criticalColor", "")) : (bar ? bar.urgent : Color.urgent)
+    ? String(setting("criticalColor", "")) : (bar ? bar.urgent : Commons.Color.urgent)
 
   // Shown until the first reading arrives, or if the reader fails outright.
   function placeholder(name, icon, reason) {
@@ -56,7 +57,7 @@ BarWidget {
   function colorFor(device) {
     if (device.level === "critical") return root.criticalColor
     if (device.level === "warning") return root.warningColor
-    return bar ? bar.barForeground : Color.foreground
+    return bar ? bar.barForeground : Commons.Color.foreground
   }
 
   visible: !(setting("hideWhenMissing", false) === true && receiverStatus === "missing")
